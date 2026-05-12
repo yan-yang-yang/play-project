@@ -1,0 +1,25 @@
+{
+  "name": "陪玩小程序",
+  "appid": "",
+  "description": "陪玩平台用户端和陪玩师端",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    },
+    "usingComponents": true
+  },
+  "uniStatistics": {
+    "enable": false
+  },
+  "vueVersion": "3",
+  "locale": "zh-Hans",
+  "h5": {
+    "router": {
+      "base": "/"
+    }
+  }
+}

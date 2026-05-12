@@ -1,0 +1,18 @@
+{
+  "name": "@play/api-types",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@play/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@play/tsconfig": "workspace:*",
+    "typescript": "latest"
+  }
+}

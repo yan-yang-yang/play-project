@@ -1,0 +1,6 @@
+{
+  "extends": "@play/tsconfig/base.json",
+  "include": [
+    "src"
+  ]
+}

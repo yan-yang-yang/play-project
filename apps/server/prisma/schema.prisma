@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  user
+  player
+  admin
+}
+
+enum OrderStatus {
+  pending_payment
+  paid
+  accepted
+  in_service
+  completed
+  cancelled
+  refunding
+  refunded
+  disputed
+}
+
+model User {
+  id        String   @id @default(cuid())
+  openid    String?  @unique
+  nickname  String?
+  avatarUrl String?
+  phone     String?
+  role      UserRole @default(user)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  player Player?
+  orders Order[]  @relation("UserOrders")
+}
+
+model Player {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  displayName String
+  bio         String?
+  auditStatus String   @default("pending")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user   User    @relation(fields: [userId], references: [id])
+  orders Order[] @relation("PlayerOrders")
+}
+
+model Order {
+  id        String      @id @default(cuid())
+  orderNo   String      @unique
+  userId    String
+  playerId  String?
+  status    OrderStatus @default(pending_payment)
+  amount    Decimal     @db.Decimal(10, 2)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  user   User    @relation("UserOrders", fields: [userId], references: [id])
+  player Player? @relation("PlayerOrders", fields: [playerId], references: [id])
+}

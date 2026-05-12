@@ -1,0 +1,29 @@
+{
+  "name": "admin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "echo \"admin lint todo\""
+  },
+  "dependencies": {
+    "@play/api-types": "workspace:*",
+    "@play/shared": "workspace:*",
+    "@vitejs/plugin-vue": "5.2.4",
+    "axios": "latest",
+    "element-plus": "latest",
+    "pinia": "latest",
+    "vue": "latest",
+    "vue-router": "latest"
+  },
+  "devDependencies": {
+    "@play/tsconfig": "workspace:*",
+    "typescript": "latest",
+    "vite": "5.2.8",
+    "vue-tsc": "latest"
+  }
+}
