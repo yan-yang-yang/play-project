@@ -6,6 +6,7 @@
     "experimentalDecorators": true,
     "incremental": true,
     "outDir": "./dist",
+    "rootDir": "./src",
     "sourceMap": true,
     "strictPropertyInitialization": false
   },

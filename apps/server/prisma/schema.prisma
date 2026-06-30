@@ -4,7 +4,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 enum UserRole {
@@ -36,7 +35,7 @@ model User {
   updatedAt DateTime @updatedAt
 
   player Player?
-  orders Order[]  @relation("UserOrders")
+  orders Order[] @relation("UserOrders")
 }
 
 model Player {
@@ -64,4 +63,134 @@ model Order {
 
   user   User    @relation("UserOrders", fields: [userId], references: [id])
   player Player? @relation("PlayerOrders", fields: [playerId], references: [id])
+}
+
+model AdminUser {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  username         String    @unique
+  displayName      String
+  passwordHash     String
+  status           String    @default("active")
+  role             String    @default("super_admin")
+  avatarUrl        String?
+  failedLoginCount Int       @default(0)
+  lockedUntil      DateTime?
+  lastLoginAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  refreshTokens RefreshToken[]
+  securityLogs  SecurityLog[]
+  roles         AdminUserRole[]
+}
+
+model AdminRole {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  description String?
+  status      String   @default("active")
+  isSystem    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       AdminUserRole[]
+  permissions AdminRolePermission[]
+}
+
+model AdminPermission {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  module      String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  roles AdminRolePermission[]
+  menus AdminMenu[]
+
+  @@index([module])
+}
+
+model AdminUserRole {
+  adminUserId String
+  roleId      String
+  assignedAt  DateTime @default(now())
+  assignedBy  String?
+
+  adminUser AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  role      AdminRole @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([adminUserId, roleId])
+  @@index([roleId])
+}
+
+model AdminRolePermission {
+  roleId       String
+  permissionId String
+  createdAt    DateTime @default(now())
+
+  role       AdminRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission AdminPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+model AdminMenu {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  title        String
+  path         String   @unique
+  component    String?
+  icon         String?
+  parentId     String?
+  sort         Int      @default(0)
+  visible      Boolean  @default(true)
+  status       String   @default("active")
+  permissionId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  parent     AdminMenu?       @relation("AdminMenuTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children   AdminMenu[]      @relation("AdminMenuTree")
+  permission AdminPermission? @relation(fields: [permissionId], references: [id], onDelete: SetNull)
+
+  @@index([parentId, sort])
+  @@index([permissionId])
+}
+
+model RefreshToken {
+  id          String    @id @default(cuid())
+  adminUserId String
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  userAgent   String?
+  ip          String?
+
+  adminUser AdminUser @relation(fields: [adminUserId], references: [id])
+
+  @@index([adminUserId])
+}
+
+model SecurityLog {
+  id          String   @id @default(cuid())
+  adminUserId String?
+  email       String?
+  action      String
+  success     Boolean
+  reason      String?
+  requestId   String?
+  ip          String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  adminUser AdminUser? @relation(fields: [adminUserId], references: [id])
+
+  @@index([adminUserId])
+  @@index([action, createdAt])
 }

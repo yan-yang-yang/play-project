@@ -14,16 +14,16 @@
     "@play/api-types": "workspace:*",
     "@play/shared": "workspace:*",
     "@vitejs/plugin-vue": "5.2.4",
-    "axios": "latest",
-    "element-plus": "latest",
-    "pinia": "latest",
-    "vue": "latest",
-    "vue-router": "latest"
+    "axios": "1.16.0",
+    "element-plus": "2.14.0",
+    "pinia": "3.0.4",
+    "vue": "3.5.34",
+    "vue-router": "5.0.6"
   },
   "devDependencies": {
     "@play/tsconfig": "workspace:*",
-    "typescript": "latest",
+    "typescript": "6.0.3",
     "vite": "5.2.8",
-    "vue-tsc": "latest"
+    "vue-tsc": "3.2.8"
   }
 }

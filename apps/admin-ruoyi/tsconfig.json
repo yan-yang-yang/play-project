@@ -1,0 +1,21 @@
+{
+  "extends": "@play/tsconfig/web.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@legacy/*": ["../admin/src/*"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "src/**/*.vue",
+    "../admin/src/views/admin/PlayerView.vue",
+    "../admin/src/views/admin/EsportsEliteView.vue",
+    "../admin/src/views/admin/ReferrerView.vue",
+    "../admin/src/views/admin/EmployeeView.vue",
+    "../admin/src/views/admin/GameManagementView.vue",
+    "vite.config.ts"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "admin-ruoyi",
+  "private": true,
+  "version": "0.1.0",
+  "description": "星伴陪玩平台若依风格管理后台",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "echo \"admin-ruoyi lint todo\""
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "2.3.2",
+    "@play/shared": "workspace:*",
+    "@vitejs/plugin-vue": "5.2.4",
+    "axios": "1.16.0",
+    "element-plus": "2.14.0",
+    "pinia": "3.0.4",
+    "vue": "3.5.34",
+    "vue-router": "4.6.4"
+  },
+  "devDependencies": {
+    "@play/tsconfig": "workspace:*",
+    "typescript": "5.6.3",
+    "vite": "6.4.1",
+    "vue-tsc": "2.1.10"
+  }
+}

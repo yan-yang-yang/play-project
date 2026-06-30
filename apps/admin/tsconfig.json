@@ -2,6 +2,7 @@
   "extends": "@play/tsconfig/web.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@/*": [
         "src/*"

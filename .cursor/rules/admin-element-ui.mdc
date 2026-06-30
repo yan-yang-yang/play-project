@@ -1,0 +1,16 @@
+---
+description: 后台管理端优先使用 Element Plus 组件
+globs: apps/admin/**/*
+alwaysApply: false
+---
+
+# 后台 Element 组件约定
+
+在 `apps/admin` 后台管理端开发页面、表单、表格、弹窗、菜单、布局和交互时，优先使用 Element Plus 现有组件。
+
+- 导航菜单优先使用 `el-menu`、`el-sub-menu`、`el-menu-item`。
+- 表格优先使用 `el-table`、`el-table-column`。
+- 表单优先使用 `el-form`、`el-form-item`、`el-input`、`el-select`、`el-date-picker`、`el-button`。
+- 弹窗和反馈优先使用 `el-dialog`、`ElMessage`、`ElMessageBox`。
+- 只有在 Element Plus 组件无法满足截图还原或交互需求时，才补充自定义样式或轻量自定义结构。
+- 新增后台页面时，应先检查是否已有 Element Plus 组件能承载该 UI，再决定是否手写 HTML/CSS。
